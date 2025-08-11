@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Penjualan</title>
+<style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4;}
+    .container {width: 100%; max-width: 400px; margin: 100px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+    h2 {text-align: center; margin-bottom: 20px;}
+    input[type="text"], input[type="password"], input[type="number"] {width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px;}
+    button {padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;}
+    button:hover {background-color: #218838;}
+    .shop {display: none; padding: 20px;}
+    .category {background: white; padding: 15px; margin: 10px 0; border-radius: 5px; box-shadow: 0 0 5px rgba(0,0,0,0.1);}
+    .category h3 {margin: 0 0 10px 0;}
+    table {width: 100%; border-collapse: collapse;}
+    table, th, td {border: 1px solid #ddd;}
+    th, td {padding: 8px; text-align: center;}
+</style>
+</head>
+<body>
+<div class="container" id="loginForm">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+</div>
+
+<div class="shop" id="shopPage">
+    <h2>Website Penjualan</h2>
+    <div class="category">
+        <h3>Menu Minuman</h3>
+        <table>
+            <tr><th>Nama</th><th>Harga</th><th>Jumlah</th><th>Aksi</th></tr>
+            <tr><td>Es Teh</td><td>5000</td><td><input type="number" id="qtyEsTeh" min="1" value="1"></td><td><button onclick="beli('Es Teh',5000,document.getElementById('qtyEsTeh').value)">Beli</button></td></tr>
+            <tr><td>Kopi</td><td>10000</td><td><input type="number" id="qtyKopi" min="1" value="1"></td><td><button onclick="beli('Kopi',10000,document.getElementById('qtyKopi').value)">Beli</button></td></tr>
+        </table>
+    </div>
+    <div class="category">
+        <h3>Menu Makanan</h3>
+        <table>
+            <tr><th>Nama</th><th>Harga</th><th>Jumlah</th><th>Aksi</th></tr>
+            <tr><td>Nasi Goreng</td><td>15000</td><td><input type="number" id="qtyNasiGoreng" min="1" value="1"></td><td><button onclick="beli('Nasi Goreng',15000,document.getElementById('qtyNasiGoreng').value)">Beli</button></td></tr>
+            <tr><td>Sate</td><td>20000</td><td><input type="number" id="qtySate" min="1" value="1"></td><td><button onclick="beli('Sate',20000,document.getElementById('qtySate').value)">Beli</button></td></tr>
+        </table>
+    </div>
+    <div class="category">
+        <h3>Baju</h3>
+        <table>
+            <tr><th>Nama</th><th>Harga</th><th>Jumlah</th><th>Aksi</th></tr>
+            <tr><td>Kaos</td><td>50000</td><td><input type="number" id="qtyKaos" min="1" value="1"></td><td><button onclick="beli('Kaos',50000,document.getElementById('qtyKaos').value)">Beli</button></td></tr>
+            <tr><td>Jaket</td><td>100000</td><td><input type="number" id="qtyJaket" min="1" value="1"></td><td><button onclick="beli('Jaket',100000,document.getElementById('qtyJaket').value)">Beli</button></td></tr>
+        </table>
+    </div>
+    <div class="category">
+        <h3>Sedia Pondok / Tempat</h3>
+        <p>Pondok Makan, Gazebo Santai - Harga mulai 200.000/hari</p>
+    </div>
+
+    <div class="category">
+        <h3>Transaksi</h3>
+        <ul id="cart"></ul>
+        <p><strong>Total: Rp <span id="total">0</span></strong></p>
+    </div>
+    <button onclick="logout()" style="background-color:red;margin-top:20px;">Logout</button>
+</div>
+
+<script>
+let total = 0;
+function login() {
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+    if(user === 'admin' && pass === '1234'){
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('shopPage').style.display = 'block';
+    } else {
+        alert('Username atau Password salah!');
+    }
+}
+function beli(item, harga, qty){
+    qty = parseInt(qty);
+    let subtotal = harga * qty;
+    total += subtotal;
+    let cart = document.getElementById('cart');
+    let li = document.createElement('li');
+    li.textContent = `${item} x ${qty} = Rp ${subtotal}`;
+    cart.appendChild(li);
+    document.getElementById('total').textContent = total;
+}
+function logout(){
+    document.getElementById('shopPage').style.display = 'none';
+    document.getElementById('loginForm').style.display = 'block';
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+    document.getElementById('cart').innerHTML = '';
+    document.getElementById('total').textContent = 0;
+    total = 0;
+}
+</script>
+</body>
+</html>
